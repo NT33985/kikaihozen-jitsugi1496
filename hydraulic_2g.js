@@ -155,7 +155,9 @@
       for(const [i,item] of prepared.entries()){
         for(let col=0;col<2;col++){
           ctx.clearRect(0,0,400,220);ctx.fillStyle='#fff';ctx.fillRect(0,0,400,220);
-          ctx.drawImage(sprite,col*400,i*220,400,220,0,0,400,220);
+          // 元画像では16行と17行の図記号だけが逆。構造図は元の行を使う。
+          const sourceRow=col===1 ? ({16:9,17:8}[item.excel_row] ?? i) : i;
+          ctx.drawImage(sprite,col*400,sourceRow*220,400,220,0,0,400,220);
           imgs[item.image_ids[col]].data=canvas.toDataURL('image/webp',0.88);
         }
       }
